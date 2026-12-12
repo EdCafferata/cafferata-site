@@ -30,6 +30,14 @@ python3 -m http.server 8765
 # → http://localhost:8765
 ```
 
+## Controleren vóór een push
+
+```bash
+python3 docs/check_site.py
+```
+Controleert interne links, ankers, dubbele id's, `title`, `lang` en `alt`. GitHub Actions
+draait dezelfde check bij elke push en PR (`.github/workflows/check.yml`).
+
 ## Deployen op cafferata.info (NAS)
 
 Deze site staat op de **root** `https://cafferata.info/`. De oude WordPress-site
@@ -38,7 +46,7 @@ draait daar zelfstandig door — niet aankomen vanuit deze repo.
 
 **Deploy-commando:**
 ```bash
-rsync -av --exclude '.git' --exclude '.DS_Store' --exclude 'README.md' \
+rsync -av --exclude '.git' --exclude '.github' --exclude '.DS_Store' --exclude 'README.md' \
   --exclude 'docs' --exclude '.gitignore' \
   /Volumes/Backup-Ed/AI/cafferata-site/ /Volumes/web/
 ```
