@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 HOSTS = {"", "cafferata.info", "www.cafferata.info"}
 # Mappen die wel op de server staan, maar vanuit een andere repo komen.
-EXTERN = {"molenwind"}
+EXTERN = {"molenwind", "og-consent"}
 
 
 class Pagina(HTMLParser):
