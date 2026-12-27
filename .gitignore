@@ -8,3 +8,40 @@
 # Editor/tooling
 .vscode/
 *.log
+
+# Geheimen en privégegevens: nooit in de repo
+!.env.example
+!.env.sample
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.jks
+*.keystore
+keystore.properties
+*.mobileprovision
+*service-account*.json
+*wachtwoord*.txt
+*password*.txt
+*credentials*.txt
+*credentials*.json
+*secrets*.txt
+*-codes.txt
+
+# Systeem-, NAS- en tijdelijke bestanden
+._*
+.smbdelete*
+@eaDir/
+\#recycle/
+Thumbs.db
+.idea/
+*.swp
+*~
+*.bak
+*.orig
+
+# Python
+__pycache__/
+*.pyc
+.venv/
