@@ -20,6 +20,9 @@ Werkt volledig offline en op elke webserver.
 | `prive.html` | Privé — vakanties, MeshCore, losse projectjes |
 | `costa-brava.html` | Reisverhaal Costa Brava dag voor dag |
 | `costa-brava-fotos.html` | Volledig fotoalbum Costa Brava (136 foto's + video, lightbox) |
+| `duski/` | Duski — productpagina, support, privacy en voorwaarden (NL, met Engelse versie in `en/`) |
+| `riskonacci-support.html` | Supportpagina van Riskonacci |
+| `og-consent-privacy.html` | Privacybeleid van O.G. Consent |
 | `assets/style.css` | Huisstijl — Apple/Liquid Glass, licht thema |
 
 ## Lokaal bekijken
