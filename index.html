@@ -12,9 +12,14 @@
   <meta property="og:url" content="https://cafferata.info/">
   <meta property="og:locale" content="nl_NL">
   <link rel="icon" type="image/png" href="assets/icons/theitcrowd.png">
-  <link rel="stylesheet" href="assets/style.css?v=20261111">
+  <link rel="stylesheet" href="assets/style.css?v=20261231">
 </head>
 <body>
+
+<div class="lintje">
+  Vraag, idee of bestand voor ons?
+  <button type="button" popovertarget="contact">Stuur een bericht ›</button>
+</div>
 
 <nav>
   <div class="nav-inner">
@@ -24,9 +29,23 @@
       <a href="index.html#live">Apps</a>
       <a href="itcrowd.html">Zakelijk</a>
       <a href="prive.html">Privé</a>
+      <button type="button" popovertarget="contact">Contact</button>
     </div>
   </div>
 </nav>
+
+<div id="contact" class="contact-paneel" popover aria-labelledby="contact-titel">
+  <button type="button" class="sluit" popovertarget="contact" popovertargetaction="hide" aria-label="Sluiten">×</button>
+  <h2 id="contact-titel">Stuur ons een bericht</h2>
+  <p>Waar gaat het over? Je e-mailprogramma opent. Een bestand voeg je toe als bijlage.</p>
+  <div class="contact-keuzes">
+    <a class="btn btn-primary" href="mailto:edcafferata@icloud.com?subject=Vraag%20over%20een%20app">Vraag over een app</a>
+    <a class="btn btn-primary" href="mailto:edcafferata@icloud.com?subject=Maatwerk">Maatwerk</a>
+    <a class="btn btn-primary" href="mailto:edcafferata@icloud.com?subject=Bericht%20via%20cafferata.info">Iets anders</a>
+  </div>
+  <p>Opent er niets? Mail naar <strong class="adres">edcafferata@icloud.com</strong></p>
+  <button type="button" class="kopieer">Kopieer e-mailadres</button>
+</div>
 
 <header class="hero wrap">
   <span class="kicker">Apps · iOS · Web</span>
@@ -44,7 +63,7 @@
   <section id="live">
     <div class="section-head">
       <h2>🟢 Live</h2>
-      <p>Deze apps kun je vandaag gebruiken — in de App Store, Google Play of direct op het web.</p>
+      <p>Deze apps kun je vandaag gebruiken — in de <a href="https://apps.apple.com/nl/developer/the-it-crowd/id1131386753" target="_blank" rel="noopener">App Store</a>, <a href="https://play.google.com/store/apps/developer?id=The+IT+Crowd" target="_blank" rel="noopener">Google Play</a> of direct op het web.</p>
     </div>
     <div class="grid grid-2">
 
@@ -282,6 +301,17 @@
     </span>
   </div>
 </footer>
+
+<script>
+  document.querySelector('.kopieer').addEventListener('click', async function () {
+    try {
+      await navigator.clipboard.writeText('edcafferata@icloud.com');
+      this.textContent = 'Gekopieerd ✓';
+    } catch (e) {
+      this.textContent = 'Kopiëren lukt niet, selecteer het adres hierboven';
+    }
+  });
+</script>
 
 </body>
 </html>
