@@ -56,7 +56,8 @@ rsync -av --exclude '.git' --exclude '.github' --exclude '.DS_Store' --exclude '
 (`/Volumes/web` is de SMB-mount van de NAS-webroot `/volume1/web`.)
 
 De `canonical`/Open Graph-tags, `robots.txt` en `sitemap.xml` staan ingesteld
-op de root (`https://cafferata.info/`). `.htaccess` in de webroot regelt caching
+op de root (`https://cafferata.info/`). `.htaccess` in de webroot stuurt
+alles door naar https (en alltrexx.live en www.studioyes.nl naar hun eigen site), regelt caching
 (HTML no-cache, assets 1 dag) en 301-redirects van oude WordPress-URL's naar
 `piper.cafferata.info`.
 

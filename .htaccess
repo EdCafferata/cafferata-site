@@ -1,3 +1,17 @@
+# Altijd https, en domeinen zonder eigen site-instelling op de NAS naar de juiste site.
+# nginx op de NAS zet X-HTTPS op "on" als de bezoeker via https binnenkomt.
+# Alleen genoemde domeinen: andere (zoals mail.cafferata.info) hebben hier geen geldig certificaat.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^(www\.)?alltrexx\.live$ [NC]
+  RewriteRule ^ https://alltrexx.live%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.studioyes\.nl$ [NC]
+  RewriteRule ^ https://studioyes.nl%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^(www\.)?cafferata\.info$ [NC]
+  RewriteCond %{HTTP:X-HTTPS} !=on [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
 # Oude WordPress-URL's (het blog stond eerst op de root) permanent doorsturen
 # naar piper.cafferata.info, zodat oude links en zoekresultaten blijven werken.
 <IfModule mod_rewrite.c>
